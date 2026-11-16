@@ -26,26 +26,26 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'shor
 
       {byYear.map(({ year, items }) => (
         <section aria-labelledby={`y-${year}`} class="mt-14">
-          <h2 id={`y-${year}`} class="font-[family-name:var(--font-mono)] t-caption text-[var(--dim)]">
-            {year} <span class="text-[var(--dimmer)]">({items.length})</span>
+          <h2 id={`y-${year}`} class="tag">
+            {year} <span class="opacity-70">({items.length})</span>
           </h2>
           <ol class="log mt-4">
             {items.map((post) => (
               <li class="entry">
                 <a href={`/blog/${post.id}`} class="group grid sm:grid-cols-[5.5rem_1fr] gap-x-6 gap-y-1 py-6 no-underline">
-                  <time datetime={isoDay(post.data.date)} class="font-[family-name:var(--font-mono)] t-caption text-[var(--dimmer)] tabular pt-1.5">
+                  <time datetime={isoDay(post.data.date)} class="font-[family-name:var(--font-mono)] t-caption text-[var(--dim)] tabular pt-1.5">
                     {dayMonth.format(post.data.date)}
                   </time>
                   <div class="min-w-0">
-                    <h3 class="text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em] text-[var(--text)] group-hover:text-[var(--brass)] transition-colors">
+                    <h3 class="text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em] text-[var(--text)] group-hover:underline underline-offset-4 decoration-[var(--accent)]">
                       {post.data.title}
                     </h3>
                     <p class="mt-2 t-small text-[var(--dim)] max-w-[60ch]">{post.data.summary}</p>
-                    <p class="mt-3 flex flex-wrap items-center gap-1.5 font-[family-name:var(--font-mono)] t-micro text-[var(--dimmer)]">
+                    <p class="mt-3 flex flex-wrap items-center gap-1.5 font-[family-name:var(--font-mono)] t-micro text-[var(--dim)]">
                       <span class="mr-1.5">{readingMinutes(post.body)} min read</span>
-                      {post.data.draft && <span class="text-[var(--brass)] mr-1.5">draft</span>}
+                      {post.data.draft && <span class="text-[var(--text)] font-semibold mr-1.5">draft</span>}
                       {post.data.tags.slice(0, 4).map((t) => (
-                        <span class="text-[var(--green)] bg-[#6fcf9714] border border-[#6fcf9730] px-2 py-0.5 rounded">{t}</span>
+                        <span class="before:content-['·'] before:mr-1.5 before:text-[var(--dimmer)]">{t}</span>
                       ))}
                     </p>
                   </div>
@@ -61,7 +61,7 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'shor
 )}
 
 <style>
-  /* A quiet commit-log rail: one dot per post, brass on hover. */
+  /* Commit-log rail in the CV timeline style: 1px line, orange ring per post. */
   .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .entry { position: relative; border-bottom: 1px solid var(--line); }
   @media (min-width: 640px) {
@@ -70,10 +70,9 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'shor
     .entry::before {
       content: ''; position: absolute; left: -5px; top: 2.05rem;
       width: 9px; height: 9px; border-radius: 50%;
-      background: var(--bg); border: 1.5px solid var(--dimmer);
+      background: var(--bg); border: 1.5px solid var(--accent);
       transition: border-color .2s ease, background-color .2s ease;
     }
-    .entry:hover::before { border-color: var(--brass); background: var(--brass); }
   }
   @media (prefers-reduced-motion: reduce) { .entry::before { transition: none; } }
 </style>

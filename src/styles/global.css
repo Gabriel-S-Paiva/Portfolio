@@ -1,45 +1,67 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/syne/wght.css";
+@import "@fontsource-variable/red-hat-display/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 
+/*
+  Design tokens: "dark cards" system, read off the CV template in Figma
+  (file "Portfolio", node 73:2). Print sizes are scaled up for screen; colours,
+  radii, strokes and type roles are taken as-is.
+  Rules: one accent (orange), used only on markers, tags, links and the header
+  dots, never on prose (emphasis = bold). No pill-shaped components.
+*/
 :root {
-  --bg: #0c0e12;
-  --surface: #12151b;
-  --surface-2: #171b22;
-  --line: #232833;
-  --text: #e6e9ee;
-  --dim: #939bab;
-  --dimmer: #7a8292;
-  --brass: #c99a5b;
-  --green: #6fcf97;
-  --red: #e07a62;
-  --font-body: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-display: var(--font-body);
+  --bg: #111111;
+  --surface: #151515;        /* card fill */
+  --surface-2: #1b1b1b;      /* nested fills (code, terminal) */
+  --line: #3a3a3a;           /* card stroke, hairlines, timeline line */
+  --text: #ffffff;
+  --dim: #b8b8b8;            /* body / meta */
+  --dimmer: #8c8c8c;         /* tertiary meta, 5.6:1 on --bg */
+  --accent: #ff5a1f;
+  --on-accent: #111111;
+  /* Health colours: status panel only, never decorative. */
+  --green: #4cc38a;
+  --red: #ff6b5e;
+
+  --font-display: 'Syne Variable', 'Arial Black', sans-serif;
+  --font-body: 'Red Hat Display Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
 
-  /* Type scale (fluid where it matters). Size / line-height / tracking live together in the .t-* classes below. */
-  --text-display: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
-  --text-h1: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
-  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --radius-card: 10px;
+  --radius-tag: 3px;
+  --card-pad: 20px;          /* 12 in print */
+  --card-gap: 16px;          /* 10 in print */
+  --stroke: 1px;
+  --ring: 10px;              /* list bullet, 8 in print */
+  --ring-stroke: 1.5px;
+
+  /* Type scale. Size / line-height / tracking live together in the .t-* classes below. */
+  --text-display: clamp(2.5rem, 0.6rem + 8.4vw, 6.25rem);
+  --text-h1: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
+  --text-h2: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
   --text-h3: 1.1875rem;
   --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --text-body: 1rem;
   --text-small: 0.9375rem;
   --text-caption: 0.8125rem;
   --text-micro: 0.75rem;
+  --text-label: 0.75rem;
 }
 
 [data-theme="light"] {
-  --bg: #ede9df;
-  --surface: #f7f5ee;
-  --surface-2: #efece1;
-  --line: #d9d3c2;
-  --text: #1c1c18;
-  --dim: #55544a;
-  --dimmer: #6b6a5f;
-  --brass: #a9762f;
-  --green: #2f8f5c;
-  --red: #b4432c;
+  /* Derived (the CV is dark only): same structure, contrast checked against AA. */
+  --bg: #f3f2ee;
+  --surface: #fbfaf7;
+  --surface-2: #efede8;
+  --line: #d3d1cb;
+  --text: #111111;
+  --dim: #4a4a47;
+  --dimmer: #6b6a66;
+  --accent: #b83a0a;
+  --on-accent: #ffffff;
+  --green: #217a4f;
+  --red: #b4322a;
 }
 
 body {
@@ -56,15 +78,87 @@ body {
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 code, kbd, pre, samp, time, .tabular { font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
-.t-display { font-family: var(--font-display); font-size: var(--text-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; }
-.t-h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; }
-.t-h2 { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-.t-h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-.t-lead { font-size: var(--text-lead); line-height: 1.55; letter-spacing: -0.005em; max-width: 60ch; }
+/* Display type: Syne ExtraBold caps, tight leading (92% in the CV). */
+.t-display { font-family: var(--font-display); font-size: var(--text-display); font-weight: 800; line-height: .92; letter-spacing: -0.01em; text-transform: uppercase; }
+.t-h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 800; line-height: .95; text-transform: uppercase; }
+.t-h2 { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 800; line-height: 1; text-transform: uppercase; }
+/* Entry titles: Red Hat Display SemiBold. */
+.t-h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+.t-lead { font-size: var(--text-lead); line-height: 1.5; max-width: 60ch; }
 .t-small { font-size: var(--text-small); line-height: 1.6; }
 .t-caption { font-size: var(--text-caption); line-height: 1.5; }
 .t-micro { font-size: var(--text-micro); line-height: 1.4; letter-spacing: 0.01em; }
+/* Syne Bold caps label (top bar, card labels). */
+.t-label { font-family: var(--font-display); font-size: var(--text-label); font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---- Components ---- */
+
+.card {
+  background: var(--surface);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--card-pad);
+}
+a.card { text-decoration: none; transition: border-color .2s ease; }
+a.card:hover { border-color: var(--accent); }
+
+/* Section tag: orange block with 3px corners. Not a pill. */
+.tag {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-tag);
+  padding: .3rem .7rem;
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Square-cornered control (nav CV / language / theme, dock buttons). */
+.ctl {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: var(--font-display); font-size: var(--text-label); font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+  color: var(--dim); background: var(--surface);
+  border: var(--stroke) solid var(--line); border-radius: var(--radius-tag);
+  padding: .5rem .7rem; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+a.ctl:hover, button.ctl:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+
+/* Ring bullet: orange outline, no fill. */
+.ring {
+  display: inline-block; flex: none; box-sizing: border-box;
+  width: var(--ring); height: var(--ring); border-radius: 50%;
+  border: var(--ring-stroke) solid var(--accent); background: transparent;
+}
+.ring-list { list-style: none; padding: 0; }
+.ring-list > li { position: relative; padding-left: calc(var(--ring) + 10px); }
+.ring-list > li::before {
+  content: ''; position: absolute; left: 0; top: .5em;
+  width: var(--ring); height: var(--ring); border-radius: 50%;
+  border: var(--ring-stroke) solid var(--accent); box-sizing: border-box;
+}
+
+/* Links: Red Hat Medium, orange. */
+.link { color: var(--accent); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s ease; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* Header dots: two overlapping 9px orange dots. */
+.dots { display: inline-flex; }
+.dots > span { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.dots > span + span { margin-left: -3px; }
+
+.hairline { border: 0; border-top: var(--stroke) solid var(--line); }
+
+/* Plain meta list ("Go · SvelteKit · SQLite") instead of chips. */
+.meta-list { display: flex; flex-wrap: wrap; font-family: var(--font-mono); font-size: var(--text-micro); color: var(--dim); }
+.meta-list > * + *::before { content: '·'; margin: 0 .5em; color: var(--dimmer); }
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
@@ -84,19 +178,56 @@ code, kbd, pre, samp, time, .tabular { font-variant-numeric: tabular-nums; }
 .study > * + * { margin-top: 1.1rem; }
 .study h2 {
   font-family: var(--font-display); color: var(--text);
-  font-size: var(--text-h2); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; margin-top: 3rem;
+  font-size: var(--text-h2); font-weight: 800; line-height: 1; text-transform: uppercase; margin-top: 3rem;
 }
-.study h3 { color: var(--text); font-size: var(--text-h3); font-weight: 600; letter-spacing: -0.01em; margin-top: 2rem; }
+.study h3 { color: var(--text); font-size: var(--text-h3); font-weight: 600; letter-spacing: -0.005em; margin-top: 2rem; }
 .study strong { color: var(--text); font-weight: 600; }
 .study a {
-  color: var(--text); text-decoration: underline;
-  text-decoration-color: var(--dimmer); text-underline-offset: 4px;
+  color: var(--accent); font-weight: 500; text-decoration: underline;
+  text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: text-decoration-color .2s ease;
 }
-.study a:hover { color: var(--brass); text-decoration-color: var(--brass); }
-.study ul { list-style: disc; padding-left: 1.25rem; }
+.study a:hover { text-decoration-color: currentColor; }
+.study > ul { list-style: none; padding-left: 0; }
+.study > ul > li { position: relative; padding-left: calc(var(--ring) + 10px); }
+.study > ul > li::before {
+  content: ''; position: absolute; left: 0; top: .55em;
+  width: var(--ring); height: var(--ring); border-radius: 50%;
+  border: var(--ring-stroke) solid var(--accent); box-sizing: border-box;
+}
 .study ul > li + li { margin-top: .35rem; }
 .study :not(pre) > code {
   font-family: var(--font-mono); font-size: .875em; color: var(--text);
   background: var(--surface-2); border: 1px solid var(--line);
   border-radius: 4px; padding: .1em .35em;
+}
+
+/* Card entries (skills groups, awards, education). On desktop the GitGraph rail
+   draws the timeline marker for each entry; below 820px the rail is hidden, so
+   the entry carries its own ring bullet. One marker per entry at every width. */
+.cv-entry { position: relative; }
+@media (max-width: 819px) {
+  .cv-entry { padding-left: calc(var(--ring) + 10px); }
+  .cv-entry::before {
+    content: ''; position: absolute; left: 0; top: .45em;
+    width: var(--ring); height: var(--ring); border-radius: 50%;
+    border: var(--ring-stroke) solid var(--accent); box-sizing: border-box;
+  }
+}
+
+/* Ring list with the CV's 1px timeline connector between entries. Set --list-gap to the list's row gap. */
+.ring-list.timeline { display: flex; flex-direction: column; gap: var(--list-gap, 1.25rem); }
+.ring-list.timeline > li:not(:last-child)::after {
+  content: ''; position: absolute; left: calc(var(--ring) / 2 - .5px);
+  top: calc(.5em + var(--ring) + 4px); bottom: calc(-1 * var(--list-gap, 1.25rem) + .5em - 4px);
+  width: 1px; background: var(--line);
+}
+
+/* Ring bullets for rendered markdown lists inside cards. */
+.ring-ul ul { list-style: none; padding: 0; }
+.ring-ul ul > li { position: relative; padding-left: calc(var(--ring) + 10px); }
+.ring-ul ul > li::before {
+  content: ''; position: absolute; left: 0; top: .5em;
+  width: var(--ring); height: var(--ring); border-radius: 50%;
+  border: var(--ring-stroke) solid var(--accent); box-sizing: border-box;
 }

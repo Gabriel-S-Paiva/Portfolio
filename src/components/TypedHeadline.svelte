@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   type Segment = { text: string; emphasis?: boolean };
-  let { segments, class: className = '' }: { segments: Segment[]; class?: string } = $props();
+  let { segments, class: className = '', tag = 'h1' }: { segments: Segment[]; class?: string; tag?: string } = $props();
 
   let spans = $state<HTMLElement[]>([]);
 
@@ -26,22 +26,22 @@
   });
 </script>
 
-<h1 class={className}>
+<svelte:element this={tag} class={className}>
   {#each segments as seg, i}
     {#if seg.emphasis}
-      <em bind:this={spans[i]} class="text-[var(--brass)] not-italic">{seg.text}</em>
+      <strong bind:this={spans[i]} class="font-semibold">{seg.text}</strong>
     {:else}
       <span bind:this={spans[i]}>{seg.text}</span>
     {/if}
   {/each}
   <span class="cursor">&nbsp;</span>
-</h1>
+</svelte:element>
 
 <style>
   .cursor {
     display: inline-block;
     width: 0.5ch;
-    background: var(--brass);
+    background: var(--accent);
     animation: blink 1s step-end infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }

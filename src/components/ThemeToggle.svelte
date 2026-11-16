@@ -22,8 +22,8 @@
 
 <button
   type="button"
-  class="font-[family-name:var(--font-mono)] text-xs text-[var(--dim)] bg-[var(--surface)] border border-[var(--line)] rounded-full px-3 py-[5px] cursor-pointer hover:border-[var(--brass)] hover:text-[var(--brass)] transition-colors"
+  class="ctl"
   onclick={toggle}
 >
-  theme: {theme}
+  {theme === 'dark' ? 'Dark' : 'Light'}
 </button>

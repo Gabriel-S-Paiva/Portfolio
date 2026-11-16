@@ -40,13 +40,13 @@ const meta = ['PDF', pages ? `${pages} pages` : null, size].filter(Boolean).join
     margin-block: 2rem;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-card);
     overflow: clip;
     text-decoration: none;
     transition: border-color .2s ease, transform .2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .doc:hover, .doc:focus-visible { border-color: var(--brass); transform: translateY(-2px); }
-  .doc:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .doc:hover, .doc:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .doc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .doc:active { transform: translateY(0) scale(.995); }
   .cover { overflow: clip; background: var(--surface-2); }
   .cover :global(img) {
@@ -58,7 +58,7 @@ const meta = ['PDF', pages ? `${pages} pages` : null, size].filter(Boolean).join
   h3 { margin: 0; color: var(--text); font-size: 1.15rem; font-weight: 600; }
   p { margin: 0; color: var(--dim); font-size: 14.5px; line-height: 1.6; }
   .meta { font-family: var(--font-mono); font-size: 12px; }
-  .cta { margin-top: .5rem; font-family: var(--font-mono); font-size: 13px; color: var(--brass); }
+  .cta { margin-top: .5rem; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
 
   @media (min-width: 768px) {
     .doc { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }

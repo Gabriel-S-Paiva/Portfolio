@@ -33,9 +33,9 @@ const parts = (s: string) => s.split('`').map((text, i) => ({ text, code: i % 2 
   .compare { display: grid; }
   .head, .row { display: grid; grid-template-columns: 8.5rem 1fr 1fr; gap: 1rem; padding: .75rem 1rem; }
   .head { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dimmer); border-bottom: 1px solid var(--line); }
-  .head .r { color: var(--green); }
+  .head .r { color: var(--text); }
   .row + .row { border-top: 1px solid var(--line); }
-  .topic { font-family: var(--font-mono); font-size: 12px; color: var(--brass); padding-top: .15rem; }
+  .topic { font-family: var(--font-mono); font-size: 12px; color: var(--accent); padding-top: .15rem; }
   p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--dim); }
   p.r { color: var(--text); }
   code { font-family: var(--font-mono); font-size: .9em; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em; }
@@ -45,6 +45,6 @@ const parts = (s: string) => s.split('`').map((text, i) => ({ text, code: i % 2 
     .row { grid-template-columns: 1fr; gap: .35rem; }
     /* On one column the hidden labels become visible row labels. */
     .sr { position: static; width: auto; height: auto; clip-path: none; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dimmer); display: block; }
-    p.r .sr { color: var(--green); }
+    p.r .sr { color: var(--text); }
   }
 </style>

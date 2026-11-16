@@ -70,10 +70,10 @@
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 onclick={() => close()}
-                class="flex items-center justify-between py-4 t-h1 no-underline transition-colors {active ? 'text-[var(--brass)]' : 'text-[var(--text)] hover:text-[var(--brass)]'}"
+                class="flex items-center justify-between py-4 t-h1 no-underline transition-colors {active ? 'text-[var(--text)]' : 'text-[var(--dim)] hover:text-[var(--text)]'}"
               >
                 <span>{link.label}</span>
-                {#if active}<span class="t-caption font-[family-name:var(--font-mono)] text-[var(--dim)]">you are here</span>{/if}
+                {#if active}<span class="ring" aria-hidden="true"></span>{/if}
               </a>
             </li>
           {/each}
@@ -84,7 +84,7 @@
         <a
           href={cvHref}
           download={cvFilename}
-          class="block text-center t-small font-semibold px-5 py-3 rounded-md no-underline border border-[var(--brass)] bg-[var(--brass)] text-[#161310] active:scale-[0.98] transition-transform"
+          class="tag block text-center !py-3.5 no-underline active:scale-[0.98] transition-transform"
         >Download CV</a>
 
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-[family-name:var(--font-mono)] t-caption">
@@ -94,7 +94,7 @@
                 href={c.href}
                 target={c.href.startsWith('http') ? '_blank' : undefined}
                 rel={c.href.startsWith('http') ? 'noopener' : undefined}
-                class="text-[var(--dim)] no-underline hover:text-[var(--brass)] transition-colors"
+                class="link"
               >{c.label}</a>
             </li>
           {/each}

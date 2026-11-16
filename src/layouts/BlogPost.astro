@@ -20,28 +20,30 @@ const lookingBack = written && formatMonth(written) !== formatMonth(date);
   <Nav client:load current="/blog" />
 
   <main class="max-w-[900px] mx-auto px-7 pt-16 pb-10">
-    <a href="/blog" class="font-[family-name:var(--font-mono)] text-xs text-[var(--dim)] no-underline hover:text-[var(--brass)] transition-colors">← Blog</a>
+    <a href="/blog" class="link t-small">← Blog</a>
 
     <header class="post-head mt-8 max-w-[680px]">
-      <p class="font-[family-name:var(--font-mono)] t-caption text-[var(--dimmer)] flex flex-wrap gap-x-3 gap-y-1">
+      <p class="font-[family-name:var(--font-mono)] t-caption text-[var(--dim)] flex flex-wrap gap-x-3 gap-y-1">
         <time datetime={isoDay(date)}>{formatDay(date)}</time>
         <span aria-hidden="true">·</span>
         <span>{minutes} min read</span>
-        {draft && <><span aria-hidden="true">·</span><span class="text-[var(--brass)]">draft</span></>}
+        {draft && <><span aria-hidden="true">·</span><span class="text-[var(--text)] font-semibold">draft</span></>}
       </p>
       <h1 class="t-h1 mt-4">{title}</h1>
       <p class="mt-5 t-lead text-[var(--dim)]">{summary}</p>
 
       {(tags.length > 0 || lookingBack) && (
-        <div class="mt-6 flex flex-wrap items-center gap-1.5">
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
           {lookingBack && (
-            <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--brass)] bg-[#c99a5b15] border border-[#c99a5b30] px-2 py-0.5 rounded">
-              written {formatMonth(written!)}, looking back
+            <span class="inline-flex items-center gap-2 t-caption text-[var(--text)] font-medium">
+              <span class="ring" aria-hidden="true"></span>written {formatMonth(written!)}, looking back
             </span>
           )}
-          {tags.map((t) => (
-            <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--green)] bg-[#6fcf9714] border border-[#6fcf9730] px-2 py-0.5 rounded">{t}</span>
-          ))}
+          {tags.length > 0 && (
+            <ul class="meta-list" aria-label="Tags">
+              {tags.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
         </div>
       )}
     </header>
@@ -53,15 +55,15 @@ const lookingBack = written && formatMonth(written) !== formatMonth(date);
     {(newer || older) && (
       <nav aria-label="More posts" class="mt-20 pt-8 border-t border-[var(--line)] grid sm:grid-cols-2 gap-4 max-w-[680px]">
         {older ? (
-          <a href={`/blog/${older.id}`} class="group block no-underline rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brass)]">
-            <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--dimmer)]">← Older</span>
-            <span class="mt-2 block t-small font-semibold text-[var(--text)] group-hover:text-[var(--brass)] transition-colors">{older.data.title}</span>
+          <a href={`/blog/${older.id}`} class="card group block transition-colors hover:border-[var(--accent)]">
+            <span class="t-label text-[var(--dim)]">← Older</span>
+            <span class="mt-2 block t-small font-semibold text-[var(--text)] transition-colors">{older.data.title}</span>
           </a>
         ) : <span />}
         {newer && (
-          <a href={`/blog/${newer.id}`} class="group block no-underline rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:text-right transition-colors hover:border-[var(--brass)]">
-            <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--dimmer)]">Newer →</span>
-            <span class="mt-2 block t-small font-semibold text-[var(--text)] group-hover:text-[var(--brass)] transition-colors">{newer.data.title}</span>
+          <a href={`/blog/${newer.id}`} class="card group block sm:text-right transition-colors hover:border-[var(--accent)]">
+            <span class="t-label text-[var(--dim)]">Newer →</span>
+            <span class="mt-2 block t-small font-semibold text-[var(--text)] transition-colors">{newer.data.title}</span>
           </a>
         )}
       </nav>
@@ -77,7 +79,7 @@ const lookingBack = written && formatMonth(written) !== formatMonth(date);
   .post :global(> p:first-child) { color: var(--text); }
   .post :global(blockquote) {
     margin-inline: 0; padding: .25rem 0 .25rem 1.25rem;
-    border-left: 2px solid var(--brass); color: var(--text);
+    border-left: 2px solid var(--accent); color: var(--text);
   }
   /* Direct children only, so component lists (pipelines, timelines) keep their own styling. */
   .post :global(> ol) { list-style: decimal; padding-left: 1.4rem; }

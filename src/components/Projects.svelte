@@ -19,7 +19,7 @@
 </script>
 
 <section id="work" class="gitline max-w-[900px] mx-auto py-15 px-7 border-t border-[var(--line)]" data-subitems=".project-card" data-commit='git commit -m "feat: work"'>
-  <SectionHead addr="03" title="Work" />
+  <SectionHead title="Work" />
 
   {#if projects.length === 0}
     <p class="text-[var(--dim)] font-mono text-sm">No projects found in collection.</p>

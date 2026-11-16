@@ -19,7 +19,7 @@ const { items } = Astro.props;
   .facts {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
     margin-block: 2rem; padding: 0;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: clip;
+    border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface-2); overflow: clip;
   }
   .fact { padding: .875rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
   dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--dimmer); }

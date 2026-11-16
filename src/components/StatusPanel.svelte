@@ -77,11 +77,11 @@
 
 <aside
   aria-label="Home server status"
-  class="w-full max-w-[380px] bg-[var(--surface)] border border-[var(--line)] rounded-xl font-[family-name:var(--font-mono)] t-caption"
+  class="w-full max-w-[380px] bg-[var(--surface)] border border-[var(--line)] rounded-[var(--radius-card)] font-[family-name:var(--font-mono)] t-caption"
 >
   <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--line)]">
     {#if href}
-      <a {href} class="text-[var(--text)] no-underline hover:text-[var(--brass)] transition-colors">$ docker compose ps ↗</a>
+      <a {href} class="text-[var(--text)] no-underline hover:text-[var(--accent)] transition-colors">$ docker compose ps ↗</a>
     {:else}
       <span class="text-[var(--text)]">$ docker compose ps</span>
     {/if}

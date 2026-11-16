@@ -29,7 +29,7 @@ const { title, steps, caption } = Astro.props;
   .stage { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: .625rem .75rem; min-width: 0; }
   .stage b { display: block; font-size: 13.5px; color: var(--text); font-weight: 600; }
   .stage small { display: block; margin-top: .125rem; font-size: 12px; line-height: 1.45; color: var(--dim); }
-  .accent { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+  .accent { border-color: var(--accent); }
   .dashed { border-style: dashed; }
   .arrow { text-align: center; color: var(--dimmer); font-family: var(--font-mono); transform: rotate(90deg); }
   @media (min-width: 720px) {

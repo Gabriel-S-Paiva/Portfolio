@@ -28,12 +28,12 @@ const { caption } = Astro.props;
   .node b { display: block; font-size: 13.5px; color: var(--text); font-weight: 600; }
   .node small { display: block; margin-top: .125rem; font-size: 12px; color: var(--dim); }
   .node code { font-family: var(--font-mono); font-size: 11.5px; }
-  .accent { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+  .accent { border-color: var(--accent); }
   .edge { border-style: dashed; }
   .arrow { text-align: center; color: var(--dimmer); font-family: var(--font-mono); transform: rotate(90deg); }
   .fork { display: grid; gap: .75rem; margin-top: .5rem; }
   .branch { display: grid; gap: .25rem; padding-left: 1rem; border-left: 2px solid var(--line); }
-  .route { font-family: var(--font-mono); font-size: 12px; color: var(--brass); }
+  .route { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
   .note { font-size: 12px; color: var(--dimmer); }
   @media (min-width: 720px) {
     .arch { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; row-gap: 1rem; }

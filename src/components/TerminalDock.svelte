@@ -126,14 +126,14 @@
   }
 
   function pillBox(rect: DOMRect): Box {
-    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: rect.height / 2 };
+    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, radius: 10 };
   }
 
   function panelTargetBox(): Box {
     const vw = window.innerWidth, vh = window.innerHeight;
     const width = Math.min(680, vw * 0.92);
     const height = Math.min(480, vh * 0.65);
-    return { left: (vw - width) / 2, top: vh - 90 - height, width, height, radius: 16 };
+    return { left: (vw - width) / 2, top: vh - 90 - height, width, height, radius: 10 };
   }
 
   async function openTerminal() {
@@ -168,7 +168,7 @@
     const fromBox: Box = {
       left: panelEl.offsetLeft, top: panelEl.offsetTop,
       width: panelEl.offsetWidth, height: panelEl.offsetHeight,
-      radius: 16,
+      radius: 10,
     };
 
     const finish = () => { mounted = false; };
@@ -260,9 +260,9 @@
   <button
     bind:this={dockBtn}
     onclick={openTerminal}
-    class="w-full h-12 flex items-center gap-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-full px-4 cursor-pointer shadow-lg hover:border-[#3a4150] transition-colors"
+    class="w-full h-12 flex items-center gap-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--radius-card)] px-4 cursor-pointer shadow-lg hover:border-[var(--dimmer)] transition-colors"
   >
-    <span class="text-[var(--green)] font-[family-name:var(--font-mono)] text-sm">›</span>
+    <span class="text-[var(--accent)] font-[family-name:var(--font-mono)] text-sm">›</span>
     <input readonly placeholder="try: git checkout skills" class="bg-transparent border-none outline-none text-[var(--text)] font-[family-name:var(--font-mono)] t-caption w-full cursor-pointer placeholder:text-[var(--dimmer)]" />
   </button>
 </div>
@@ -290,14 +290,14 @@
 
       <div bind:this={historyEl} class="flex-1 overflow-y-auto p-4 font-[family-name:var(--font-mono)] text-xs leading-relaxed">
         {#each terminalHistory as line}
-          <div class={line.type === 'dim' ? 'text-[var(--dim)]' : line.type === 'err' ? 'text-[#e88a8a]' : line.type === 'hl' ? 'text-[var(--green)]' : 'text-[var(--text)]'}>
+          <div class={line.type === 'dim' ? 'text-[var(--dim)]' : line.type === 'err' ? 'text-[var(--red)]' : line.type === 'hl' ? 'text-[var(--text)] font-semibold' : 'text-[var(--text)]'}>
             {line.text}
           </div>
         {/each}
       </div>
 
       <div class="flex items-center gap-2 px-4 py-2.5 border-t border-[var(--line)]">
-        <span class="text-[var(--green)] font-[family-name:var(--font-mono)]">›</span>
+        <span class="text-[var(--accent)] font-[family-name:var(--font-mono)]">›</span>
         <input
           bind:this={inputEl}
           bind:value={commandInput}
