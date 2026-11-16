@@ -20,7 +20,7 @@
 </script>
 
 <!-- Mirrors the CV header: top bar, hairline, two-line name, profile, links row, hairline. -->
-<header class="min-h-[calc(100svh-3.75rem)] flex flex-col justify-center pt-10 pb-[120px] max-w-[900px] mx-auto px-7">
+<section aria-label="Introduction" class="min-h-[calc(100svh-3.75rem)] flex flex-col justify-center pt-10 pb-[120px] max-w-[900px] mx-auto px-7">
   <div class="flex items-center justify-between gap-4 pb-3">
     <span class="t-label text-[var(--text)]">Portfolio</span>
     <span class="flex items-center gap-2.5">
@@ -58,6 +58,6 @@
   </div>
 
   <hr class="hairline mt-8" />
-</header>
+</section>
 
 <ScrollCue target="about" />

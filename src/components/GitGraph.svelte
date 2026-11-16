@@ -106,6 +106,7 @@
 
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'graph-svg');
+      svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('width', '52');
       svg.setAttribute('height', String(H));
       svg.innerHTML = inner;
@@ -328,7 +329,7 @@
   :global(.commit-msg.commit-branch) { color: var(--dim); }
   :global(.commit-cursor) {
     display: inline-block; width: .5ch; height: 1em; background: currentColor;
-    vertical-align: -2px; animation: commit-blink 1s step-end infinite;
+    vertical-align: -2px; animation: commit-blink 1s step-end 4;
   }
   :global(.init-caption) {
     color: var(--dim); font-family: var(--font-mono); font-size: 11.5px;

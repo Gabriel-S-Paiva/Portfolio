@@ -18,7 +18,7 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'shor
 ) : (
   <Layout title="Blog | Gabriel Paiva" description="Notes from building things: projects, hackathons, events and the server that runs it all.">
     <Nav client:load current={Astro.url.pathname} />
-    <main class="max-w-[900px] mx-auto px-7 pt-14 md:pt-20 pb-10 min-h-[60dvh]">
+    <main id="main" class="max-w-[900px] mx-auto px-7 pt-14 md:pt-20 pb-10 min-h-[60dvh]">
       <header class="max-w-[680px]">
         <h1 class="t-h1">Blog</h1>
         <p class="mt-5 t-lead text-[var(--dim)]">Notes from building things: what went wrong, what I'd do again, and the events in between.</p>
@@ -27,7 +27,7 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'shor
       {byYear.map(({ year, items }) => (
         <section aria-labelledby={`y-${year}`} class="mt-14">
           <h2 id={`y-${year}`} class="tag">
-            {year} <span class="opacity-70">({items.length})</span>
+            {year} ({items.length})
           </h2>
           <ol class="log mt-4">
             {items.map((post) => (

@@ -27,6 +27,8 @@
 </script>
 
 <svelte:element this={tag} class={className}>
+  <span class="sr-only">{segments.map((s) => s.text).join('')}</span>
+  <span aria-hidden="true">
   {#each segments as seg, i}
     {#if seg.emphasis}
       <strong bind:this={spans[i]} class="font-semibold">{seg.text}</strong>
@@ -35,6 +37,7 @@
     {/if}
   {/each}
   <span class="cursor">&nbsp;</span>
+  </span>
 </svelte:element>
 
 <style>
@@ -42,7 +45,7 @@
     display: inline-block;
     width: 0.5ch;
     background: var(--accent);
-    animation: blink 1s step-end infinite;
+    animation: blink 1s step-end 5 1.5s;
   }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {

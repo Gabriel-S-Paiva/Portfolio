@@ -22,12 +22,12 @@ const collapsed = collapse ?? lines > 25;
     <details class="fold" open>
       <summary>Code <span>({lines} lines)</span></summary>
       <div class="code">
-        <Code code={code} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+        <Code code={code} lang={lang} themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }} defaultColor={false} />
       </div>
     </details>
   ) : (
     <div class="code">
-      <Code code={code} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      <Code code={code} lang={lang} themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }} defaultColor={false} />
     </div>
   )}
   {href && (

@@ -17,7 +17,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,6 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="twitter:image" content={ogImage} />
   </head>
   <body class="bg-[var(--bg)] text-[var(--text)] font-[family-name:var(--font-body)] antialiased min-h-screen pb-[100px]">
+    <a href="#main" class="skip-link">Skip to content</a>
     <slot />
   </body>
 </html>

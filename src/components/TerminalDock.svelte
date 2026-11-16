@@ -70,6 +70,15 @@
 
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape' && mounted) requestClose();
+      // aria-modal dialog: keep Tab focus inside the panel.
+      if (e.key === 'Tab' && mounted && panelEl) {
+        const items = Array.from(panelEl.querySelectorAll<HTMLElement>('button, input'));
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!panelEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
     }
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
@@ -162,7 +171,7 @@
   }
 
   function requestClose() {
-    if (!mounted || !panelEl || !dockBtn) { mounted = false; return; }
+    if (!mounted || !panelEl || !dockBtn) { mounted = false; dockBtn?.focus(); return; }
 
     const toBox = pillBox(dockBtn.getBoundingClientRect());
     const fromBox: Box = {
@@ -171,7 +180,7 @@
       radius: 10,
     };
 
-    const finish = () => { mounted = false; };
+    const finish = () => { mounted = false; dockBtn?.focus(); };
 
     if (reducedMotion()) finish();
     else animateBox(panelEl, fromBox, toBox, 320, 1.4, finish);
@@ -260,10 +269,12 @@
   <button
     bind:this={dockBtn}
     onclick={openTerminal}
+    aria-label="Open the portfolio terminal (try: git checkout skills)"
+    aria-haspopup="dialog"
     class="w-full h-12 flex items-center gap-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--radius-card)] px-4 cursor-pointer shadow-lg hover:border-[var(--dimmer)] transition-colors"
   >
     <span class="text-[var(--accent)] font-[family-name:var(--font-mono)] text-sm">›</span>
-    <input readonly placeholder="try: git checkout skills" class="bg-transparent border-none outline-none text-[var(--text)] font-[family-name:var(--font-mono)] t-caption w-full cursor-pointer placeholder:text-[var(--dimmer)]" />
+    <span class="font-[family-name:var(--font-mono)] t-caption text-[var(--dim)] text-left w-full">try: git checkout skills</span>
   </button>
 </div>
 
@@ -288,7 +299,7 @@
         <button type="button" onclick={requestClose} class="text-[var(--dim)] hover:text-[var(--text)] cursor-pointer bg-transparent border-none">esc ✕</button>
       </div>
 
-      <div bind:this={historyEl} class="flex-1 overflow-y-auto p-4 font-[family-name:var(--font-mono)] text-xs leading-relaxed">
+      <div bind:this={historyEl} role="log" aria-live="polite" class="flex-1 overflow-y-auto p-4 font-[family-name:var(--font-mono)] text-xs leading-relaxed">
         {#each terminalHistory as line}
           <div class={line.type === 'dim' ? 'text-[var(--dim)]' : line.type === 'err' ? 'text-[var(--red)]' : line.type === 'hl' ? 'text-[var(--text)] font-semibold' : 'text-[var(--text)]'}>
             {line.text}
@@ -303,6 +314,7 @@
           bind:value={commandInput}
           onkeydown={executeCommand}
           placeholder="type 'help'"
+          aria-label="Terminal command"
           autocomplete="off"
           spellcheck="false"
           class="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-[family-name:var(--font-mono)] text-xs"

@@ -75,7 +75,7 @@
   const allUp = $derived(data ? data.services.every((s) => s.state === 'up') : false);
 </script>
 
-<aside
+<section
   aria-label="Home server status"
   class="w-full max-w-[380px] bg-[var(--surface)] border border-[var(--line)] rounded-[var(--radius-card)] font-[family-name:var(--font-mono)] t-caption"
 >
@@ -120,4 +120,4 @@
       </dl>
     {/if}
   </div>
-</aside>
+</section>

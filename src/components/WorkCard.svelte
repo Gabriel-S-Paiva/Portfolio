@@ -92,8 +92,12 @@
     setTimeout(() => { if (!hovering) cancelAnimationFrame(raf); }, 250);
   }
 
+  function onKey(e: KeyboardEvent) { if (e.key === 'Escape' && hovering) handleLeave(); }
+
   $effect(() => () => cancelAnimationFrame(raf));
 </script>
+
+<svelte:window onkeydown={onKey} />
 
 <div
   bind:this={cardEl}
@@ -122,7 +126,7 @@
   </div>
 
   {#if descriptionHtml}
-    <div class="ring-ul text-[var(--dim)] t-small mb-4 [&_p]:mb-3 [&_li]:mb-1">
+    <div class="ring-ul prose-links text-[var(--dim)] t-small mb-4 [&_p]:mb-3 [&_li]:mb-1">
       {@html descriptionHtml}
     </div>
   {/if}

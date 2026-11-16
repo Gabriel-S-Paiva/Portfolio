@@ -21,7 +21,7 @@ const { title, summary, project } = Astro.props;
 <Layout title={`${title} | Gabriel Paiva`} description={summary}>
   <Nav client:load current={Astro.url.pathname} />
 
-  <main class="max-w-[900px] mx-auto px-7 pt-16 pb-10">
+  <main id="main" class="max-w-[900px] mx-auto px-7 pt-16 pb-10">
     <a href="/showcase" class="link t-small">← Showcase</a>
 
     <header class="mt-8 max-w-[680px]">

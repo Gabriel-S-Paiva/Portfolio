@@ -29,5 +29,5 @@
   class:opacity-0={hidden}
   class:pointer-events-none={hidden}
 >
-  <span class="inline-block animate-bounce">↓</span> scroll
+  <span class="inline-block motion-safe:animate-bounce [animation-iteration-count:3]" aria-hidden="true">↓</span> scroll
 </button>
