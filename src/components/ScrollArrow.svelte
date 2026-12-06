@@ -53,7 +53,7 @@
       onclick={scrollToTop}
       aria-label="Scroll to top"
       title="Back to HEAD"
-      class="relative h-12 flex items-center gap-2 pl-4 pr-3.5 rounded-full bg-[var(--surface-2)] shadow-lg transition-colors group"
+      class="relative h-12 flex items-center gap-2 pl-4 pr-3.5 rounded-[var(--radius-card)] bg-[var(--surface-2)] shadow-lg transition-colors group"
     >
       {#if btnW > 0 && btnH > 0}
         <svg
@@ -65,7 +65,7 @@
           <rect
             x={strokeW / 2} y={strokeW / 2}
             width={btnW - strokeW} height={btnH - strokeW}
-            rx={(btnH - strokeW) / 2}
+            rx={10 - strokeW / 2}
             fill="none" stroke="var(--line)" stroke-width={strokeW}
           />
           <!-- progress trace, same path, revealed by dashoffset -->
@@ -73,8 +73,8 @@
             bind:this={rectEl}
             x={strokeW / 2} y={strokeW / 2}
             width={btnW - strokeW} height={btnH - strokeW}
-            rx={(btnH - strokeW) / 2}
-            fill="none" stroke="var(--brass)" stroke-width={strokeW}
+            rx={10 - strokeW / 2}
+            fill="none" stroke="var(--accent)" stroke-width={strokeW}
             stroke-linecap="round"
             stroke-dasharray={perimeter}
             stroke-dashoffset={perimeter * (1 - progress)}
@@ -84,7 +84,7 @@
       {/if}
 
       <span class="relative font-[family-name:var(--font-mono)] t-micro tracking-wide text-[var(--dim)] group-hover:text-[var(--text)] transition-colors">HEAD</span>
-      <span class="relative text-[var(--brass)] font-[family-name:var(--font-mono)] text-sm leading-none group-hover:-translate-y-0.5 transition-transform">↑</span>
+      <span class="relative text-[var(--accent)] font-[family-name:var(--font-mono)] text-sm leading-none group-hover:-translate-y-0.5 transition-transform">↑</span>
     </button>
   </div>
 {/if}

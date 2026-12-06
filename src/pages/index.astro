@@ -49,6 +49,7 @@ const educationList = rawEducation.map((entry) => ({
 
 <Layout title="Gabriel Paiva - Backend & Self-Hosted Infrastructure">
   <Nav client:load current={Astro.url.pathname} />
+  <main id="main">
   <Hero client:load />
   <About />
   <Skills />
@@ -56,6 +57,7 @@ const educationList = rawEducation.map((entry) => ({
   <Honors {awards}/>
   <Education {educationList}/>
   <Contact />
+  </main>
   <Footer />
 
   <TerminalDock client:load {projects} {awards} {educationList} />

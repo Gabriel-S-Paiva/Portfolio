@@ -33,8 +33,8 @@ const word = { done: 'done', gap: 'gap', planned: 'planned' } as const;
   li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .5rem; padding: .5rem 0; font-size: 13.5px; line-height: 1.55; color: var(--dim); border-bottom: 1px solid var(--line); }
   li:last-child { border-bottom: 0; }
   .mark { font-family: var(--font-mono); font-weight: 700; }
-  .done .mark { color: var(--green); }
-  .gap .mark { color: var(--brass); }
+  .done .mark { color: var(--accent); }
+  .gap .mark { color: var(--dimmer); }
   .planned .mark { color: var(--dimmer); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

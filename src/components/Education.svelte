@@ -17,8 +17,8 @@
 </script>
 
 <section id="education" class="gitline max-w-[900px] mx-auto py-15 px-7 border-t border-[var(--line)]" data-subitems=".timeline-row" data-commit='git commit -m "feat: education"'>
-  <SectionHead addr="05" title="Education" />
-  <div>
+  <SectionHead title="Education" />
+  <div class="card flex flex-col gap-5">
     {#each sortedEdu as edu}
       <TimelineRow
         title={edu.degree}

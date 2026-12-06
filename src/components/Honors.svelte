@@ -18,8 +18,8 @@
 </script>
 
 <section id="awards" class="gitline max-w-[900px] mx-auto py-15 px-7 border-t border-[var(--line)]" data-subitems=".timeline-row" data-commit='git commit -m "feat: honors"'>
-  <SectionHead addr="04" title="Honors & Awards" />
-  <div>
+  <SectionHead title="Honors & Awards" />
+  <div class="card flex flex-col gap-5">
     {#each sortedAwards as item}
       <TimelineRow
         title={item.title}

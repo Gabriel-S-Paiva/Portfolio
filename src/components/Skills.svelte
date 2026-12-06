@@ -4,22 +4,20 @@
 </script>
 
 <section id="skills" class="gitline max-w-[900px] mx-auto py-15 px-7 border-t border-[var(--line)]" data-subitems=".skill-group" data-commit='git commit -m "feat: skills"'>
-  <SectionHead addr="02" title="Skills" />
+  <SectionHead title="Skills" />
 
-  <div class="flex flex-col gap-7">
+  <div class="card flex flex-col gap-5">
     {#each skillGroups as group}
-      <div class="skill-group" data-commit={group.commit}>
+      <div class="skill-group cv-entry" data-commit={group.commit}>
         <div class="commit-msg commit-branch"></div>
-        <h3 class="node-anchor font-[family-name:var(--font-mono)] text-xs text-[var(--brass)] mb-3">
+        <h3 class="node-anchor t-small font-semibold text-[var(--text)] mb-1">
           {group.title}
         </h3>
-        <div class="flex flex-wrap gap-2">
+        <ul class="meta-list !font-[family-name:var(--font-body)] !text-[length:var(--text-caption)]">
           {#each group.skills as skill}
-            <span class="t-caption px-3 py-[6px] bg-[var(--surface)] border border-[var(--line)] rounded-full text-[var(--text)]">
-              {skill}
-            </span>
+            <li>{skill}</li>
           {/each}
-        </div>
+        </ul>
       </div>
     {/each}
   </div>

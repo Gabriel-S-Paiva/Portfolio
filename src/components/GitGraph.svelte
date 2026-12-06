@@ -106,6 +106,7 @@
 
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'graph-svg');
+      svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('width', '52');
       svg.setAttribute('height', String(H));
       svg.innerHTML = inner;
@@ -309,28 +310,29 @@
   @media (min-width: 820px) {
     :global(.graph-svg) { display: block; }
   }
-  :global(.graph-svg .main-line) { stroke: var(--dimmer); stroke-width: 1.5; fill: none; }
-  :global(.graph-svg .branch-line) { stroke: var(--dimmer); stroke-width: 1.5; fill: none; opacity: .75; }
+  :global(.graph-svg .main-line) { stroke: var(--line); stroke-width: 1; fill: none; }
+  :global(.graph-svg .branch-line) { stroke: var(--line); stroke-width: 1; fill: none; }
   :global(.graph-svg circle.node) { transition: fill .3s ease, stroke .3s ease; }
+  :global(.graph-svg circle.node) { stroke-width: 1.5; }
   :global(.graph-svg circle.main-node),
   :global(.graph-svg circle.init-node) { fill: var(--bg); stroke: var(--dimmer); }
   :global(.graph-svg circle.main-node.in),
-  :global(.graph-svg circle.init-node.in) { fill: var(--green); stroke: var(--green); }
+  :global(.graph-svg circle.init-node.in) { fill: var(--bg); stroke: var(--accent); }
   :global(.graph-svg circle.branch-node) { fill: var(--bg); stroke: var(--dimmer); }
-  :global(.graph-svg circle.branch-node.in) { fill: var(--brass); stroke: var(--brass); }
+  :global(.graph-svg circle.branch-node.in) { fill: var(--bg); stroke: var(--accent); }
 
   :global(.commit-msg) {
     font-family: var(--font-mono); font-size: 11.5px; min-height: 1.4em;
     margin-bottom: 4px; display: block;
   }
-  :global(.commit-msg.commit-main) { color: var(--green); }
-  :global(.commit-msg.commit-branch) { color: var(--brass); }
+  :global(.commit-msg.commit-main) { color: var(--dim); }
+  :global(.commit-msg.commit-branch) { color: var(--dim); }
   :global(.commit-cursor) {
     display: inline-block; width: .5ch; height: 1em; background: currentColor;
-    vertical-align: -2px; animation: commit-blink 1s step-end infinite;
+    vertical-align: -2px; animation: commit-blink 1s step-end 4;
   }
   :global(.init-caption) {
-    color: var(--green); font-family: var(--font-mono); font-size: 11.5px;
+    color: var(--dim); font-family: var(--font-mono); font-size: 11.5px;
     min-height: 1.4em; margin-bottom: 8px; display: block;
   }
   @keyframes commit-blink { 50% { opacity: 0; } }

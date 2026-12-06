@@ -1,11 +1,9 @@
 <script lang="ts">
-  let { addr, title }: { addr: string; title: string } = $props();
+  let { title }: { title: string } = $props();
 </script>
 
-<div class="section-head">
+<!-- Section label as the CV's orange tag. .node-anchor is what GitGraph aligns its node to. -->
+<div class="section-head mb-5">
   <div class="commit-msg commit-main"></div>
-  <div class="flex items-baseline gap-3">
-    <span class="font-[family-name:var(--font-mono)] text-xs text-[var(--dimmer)]">{addr}</span>
-    <h2 class="node-anchor t-h2 text-[var(--text)]">{title}</h2>
-  </div>
-</div> 
+  <h2 class="node-anchor tag">{title}</h2>
+</div>

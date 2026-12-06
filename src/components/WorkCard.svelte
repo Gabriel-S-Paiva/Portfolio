@@ -92,15 +92,19 @@
     setTimeout(() => { if (!hovering) cancelAnimationFrame(raf); }, 250);
   }
 
+  function onKey(e: KeyboardEvent) { if (e.key === 'Escape' && hovering) handleLeave(); }
+
   $effect(() => () => cancelAnimationFrame(raf));
 </script>
+
+<svelte:window onkeydown={onKey} />
 
 <div
   bind:this={cardEl}
   onmousemove={handleMove}
   onmouseenter={handleEnter}
   onmouseleave={handleLeave}
-  class="project-card relative bg-[var(--surface)] border border-[var(--line)] rounded-xl p-7 mb-5"
+  class="project-card card relative !p-6 mb-[var(--card-gap)]"
   data-commit={commit}
   data-shot={shot}
   role="group"
@@ -109,35 +113,33 @@
   <div class="commit-msg commit-branch"></div>
   <div class="flex justify-between items-baseline mb-2.5 flex-wrap gap-2">
     <h3 id={titleId} class="node-anchor t-h3 text-[var(--text)] font-semibold">{title}</h3>
-    <span class="font-[family-name:var(--font-mono)] text-xs text-[var(--dimmer)]">{date}</span>
+    <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--dim)]">{date}</span>
   </div>
 
-  <div class="text-xs text-[var(--brass)] mb-3.5 flex items-center gap-2">
-    {role}
+  <div class="t-caption text-[var(--dim)] mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+    <span>{role}</span>
     {#if awardBadge}
-      <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--brass)] bg-[#c99a5b15] border border-[#c99a5b30] px-1.5 py-0.5 rounded">
-        {awardBadge}
+      <span class="inline-flex items-center gap-2 text-[var(--text)] font-medium">
+        <span class="ring" aria-hidden="true"></span>{awardBadge}
       </span>
     {/if}
   </div>
 
   {#if descriptionHtml}
-    <div class="text-[var(--dim)] t-small mb-4 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:ml-4 [&_li]:mb-1">
+    <div class="ring-ul prose-links text-[var(--dim)] t-small mb-4 [&_p]:mb-3 [&_li]:mb-1">
       {@html descriptionHtml}
     </div>
   {/if}
 
-  <div class="flex flex-wrap gap-1.5 mb-3.5">
+  <ul class="meta-list mb-3.5" aria-label="Stack">
     {#each stack as tag}
-      <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--green)] bg-[#6fcf9714] border border-[#6fcf9730] px-2 py-0.5 rounded">
-        {tag}
-      </span>
+      <li>{tag}</li>
     {/each}
-  </div>
+  </ul>
 
   <div class="flex gap-4 text-sm">
     {#if repoUrl}
-      <a href={repoUrl} target="_blank" rel="noopener" class="text-[var(--dim)] underline decoration-dotted decoration-[var(--dimmer)] hover:text-[var(--brass)] hover:decoration-[var(--brass)]">
+      <a href={repoUrl} target="_blank" rel="noopener" class="link">
         GitHub Repository ↗
       </a>
     {/if}
@@ -156,7 +158,7 @@
     class:is-visible={hovering}
     style="width: {PREVIEW_W}px; perspective: 800px;"
   >
-    <div class="work-preview-inner rounded-lg border border-[var(--line)] overflow-hidden bg-[var(--surface)] aspect-[16/10]">
+    <div class="work-preview-inner rounded-[var(--radius-card)] border border-[var(--line)] overflow-hidden bg-[var(--surface)] aspect-[16/10]">
       {#if isImage}
         <img src={shot} alt="" class="w-full h-full object-cover object-center block" />
       {:else}
@@ -175,14 +177,14 @@
     transform: var(--tilt, none);
     scale: 0.94;
     transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--brass) 28%, rgb(0 0 0 / 0.55));
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
     transform-origin: center;
   }
   .work-preview.is-visible .work-preview-inner {
     scale: 1;
   }
   :global(.project-card) { transition: border-color 0.2s ease; }
-  :global(.project-card:hover) { border-color: var(--brass); }
+  :global(.project-card:hover) { border-color: var(--accent); }
   @media (hover: none) { .work-preview { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .work-preview, .work-preview-inner { transition: none; }

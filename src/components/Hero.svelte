@@ -2,38 +2,62 @@
   import TypedHeadline from './TypedHeadline.svelte';
   import ScrollCue from './ScrollCue.svelte';
   import StatusPanel from './StatusPanel.svelte';
+  import { cvHref, cvFilename } from '../lib/nav-links';
 
+  // Emphasis renders as bold, never as a colour (design rule: no highlight colour in prose).
   const headlineSegments = [
     { text: 'I build ' },
     { text: 'backend systems', emphasis: true },
     { text: ' & self-hosted infrastructure.' },
   ];
+
+  const links = [
+    { href: '#work', label: 'See my work' },
+    { href: '#contact', label: 'Get in touch' },
+    { href: 'https://github.com/Gabriel-S-Paiva', label: 'GitHub ↗', external: true },
+    { href: 'https://linkedin.com/in/gabriel-s-paiva', label: 'LinkedIn ↗', external: true },
+  ];
 </script>
 
-<header class="min-h-[calc(100svh-3.75rem)] flex flex-col justify-center pt-12 pb-[120px] max-w-[900px] mx-auto px-7">
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 lg:items-center">
+<!-- Mirrors the CV header: top bar, hairline, two-line name, profile, links row, hairline. -->
+<section aria-label="Introduction" class="min-h-[calc(100svh-3.75rem)] flex flex-col justify-center pt-10 pb-[120px] max-w-[900px] mx-auto px-7">
+  <div class="flex items-center justify-between gap-4 pb-3">
+    <span class="t-label text-[var(--text)]">Portfolio</span>
+    <span class="flex items-center gap-2.5">
+      <span class="dots" aria-hidden="true"><span></span><span></span></span>
+      <span class="t-label text-[var(--text)]">Backend & Infrastructure</span>
+    </span>
+  </div>
+  <hr class="hairline" />
+
+  <h1 class="t-display text-[var(--text)] mt-6 mb-6">Gabriel<br />Paiva</h1>
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:items-start">
     <div>
-      <span class="font-[family-name:var(--font-mono)] text-xs text-[var(--green)] tracking-[0.04em] mb-[18px] block before:content-['branch:_'] before:text-[var(--dimmer)]">
-        main
-      </span>
       <TypedHeadline
+        tag="p"
         segments={headlineSegments}
-        class="t-display text-[var(--text)] mb-5 min-h-[2.2em]"
+        class="text-[length:var(--text-lead)] leading-[1.45] text-[var(--text)] mb-4 min-h-[1.45em]"
       />
-      <p class="t-lead text-[var(--dim)] max-w-[600px] mb-7">
+      <p class="t-small text-[var(--dim)] max-w-[560px] mb-6">
         Web Information Systems and Technologies student at ESMAD / Politécnico do Porto. Winner of 4 coding competitions & hackathons, focused on REST APIs, backend architecture, and self-hosting services on a repurposed laptop in my home.
       </p>
-      <div class="flex flex-wrap gap-3.5">
-        <a href="#work" class="text-sm px-5 py-2.5 rounded-md no-underline border border-[var(--brass)] bg-[var(--brass)] text-[#161310] font-semibold hover:bg-[#dcae72] transition-colors">
-          See my work
-        </a>
-        <a href="#contact" class="text-sm px-5 py-2.5 rounded-md no-underline border border-[var(--line)] text-[var(--text)] hover:border-[var(--dim)] transition-colors">
-          Get in touch
-        </a>
-      </div>
+      <nav aria-label="Quick links" class="flex flex-wrap gap-x-4 gap-y-2">
+        {#each links as l}
+          <a
+            href={l.href}
+            class="link t-small"
+            target={l.external ? '_blank' : undefined}
+            rel={l.external ? 'noopener' : undefined}
+          >{l.label}</a>
+        {/each}
+        <a href={cvHref} download={cvFilename} class="link t-small">CV ↓</a>
+      </nav>
     </div>
     <StatusPanel />
   </div>
-</header>
+
+  <hr class="hairline mt-8" />
+</section>
 
 <ScrollCue target="about" />
