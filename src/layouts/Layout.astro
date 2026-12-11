@@ -35,6 +35,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         }
         document.documentElement.setAttribute('data-theme', t);
       })();
+
+      // CV links (a[data-cv]) download the PDF that matches the theme.
+      // Paths mirror cvHrefs in src/lib/nav-links.ts.
+      (function () {
+        var root = document.documentElement;
+        function sync() {
+          var href = root.getAttribute('data-theme') === 'light' ? '/cv-light.pdf' : '/cv-dark.pdf';
+          document.querySelectorAll('a[data-cv]').forEach(function (a) {
+            if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+          });
+        }
+        document.addEventListener('DOMContentLoaded', sync);
+        new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        // Links rendered later (the mobile menu) get fixed just before they are used.
+        function onUse(e) { if (e.target instanceof Element && e.target.closest('a[data-cv]')) sync(); }
+        document.addEventListener('pointerdown', onUse, true);
+        document.addEventListener('focusin', onUse, true);
+      })();
     </script>
 
     <!-- Primary Meta Tags -->

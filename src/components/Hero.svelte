@@ -51,7 +51,7 @@
             rel={l.external ? 'noopener' : undefined}
           >{l.label}</a>
         {/each}
-        <a href={cvHref} download={cvFilename} class="link t-small">CV ↓</a>
+        <a data-cv href={cvHref} download={cvFilename} class="link t-small">CV ↓</a>
       </nav>
     </div>
     <StatusPanel />
