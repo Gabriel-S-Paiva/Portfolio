@@ -5,8 +5,11 @@ export const navLinks = [
   { href: '/blog', label: 'Blog' },
 ];
 
-// Drop the PDF at public/cv.pdf; nothing else needs to change.
-export const cvHref = '/cv.pdf';
+// One CV per theme, same content. Links carry `data-cv`; the script in Layout.astro
+// points them at the file for the current theme. Keep these paths in sync with it.
+export const cvHrefs = { dark: '/cv-dark.pdf', light: '/cv-light.pdf' } as const;
+// What the link points to before that script runs (and without JS).
+export const cvHref = cvHrefs.dark;
 export const cvFilename = 'Gabriel-Paiva-CV.pdf';
 
 export function isCurrent(href: string, current: string) {

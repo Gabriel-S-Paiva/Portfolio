@@ -27,7 +27,7 @@
 
     <div class="flex items-center justify-end gap-2">
       <div class="hidden lg:flex items-center gap-2">
-        <a href={cvHref} download={cvFilename} class="ctl">CV</a>
+        <a data-cv href={cvHref} download={cvFilename} class="ctl">CV</a>
         <button
           type="button"
           disabled

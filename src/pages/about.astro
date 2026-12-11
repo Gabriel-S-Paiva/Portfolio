@@ -99,7 +99,7 @@ const link = 'link';
         {links.map((l) => (
           <li><span class="inline-block w-24 t-label">{l.label}</span><a href={l.href} class={link}>{l.text}</a></li>
         ))}
-        <li><span class="inline-block w-24 t-label">Résumé</span><a href={cvHref} download={cvFilename} class={link}>Download CV (PDF)</a></li>
+        <li><span class="inline-block w-24 t-label">Résumé</span><a data-cv href={cvHref} download={cvFilename} class={link}>Download CV (PDF)</a></li>
       </ul>
     </section>
   </main>

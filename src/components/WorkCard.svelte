@@ -6,13 +6,15 @@
     awardBadge?: string | undefined;
     stack: string[];
     repoUrl?: string;
+    /** Case study page; when set, the whole card links to it. */
+    studyHref?: string;
     commit: string;
     shot: string;
     descriptionHtml?: string | undefined;
   }
 
   let {
-    title, date, role, awardBadge, stack, repoUrl, commit, shot,
+    title, date, role, awardBadge, stack, repoUrl, studyHref, commit, shot,
     descriptionHtml = ''
   }: Props = $props();
 
@@ -105,6 +107,7 @@
   onmouseenter={handleEnter}
   onmouseleave={handleLeave}
   class="project-card card relative !p-6 mb-[var(--card-gap)]"
+  class:has-study={!!studyHref}
   data-commit={commit}
   data-shot={shot}
   role="group"
@@ -112,7 +115,14 @@
 >
   <div class="commit-msg commit-branch"></div>
   <div class="flex justify-between items-baseline mb-2.5 flex-wrap gap-2">
-    <h3 id={titleId} class="node-anchor t-h3 text-[var(--text)] font-semibold">{title}</h3>
+    <h3 id={titleId} class="node-anchor t-h3 text-[var(--text)] font-semibold">
+      {#if studyHref}
+        <!-- Stretched link: its ::after covers the card, so the whole card opens the case study. -->
+        <a href={studyHref} class="card-link no-underline">{title}</a>
+      {:else}
+        {title}
+      {/if}
+    </h3>
     <span class="font-[family-name:var(--font-mono)] t-micro text-[var(--dim)]">{date}</span>
   </div>
 
@@ -137,15 +147,18 @@
     {/each}
   </ul>
 
-  <div class="flex gap-4 text-sm">
+  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    {#if studyHref}
+      <span class="link" aria-hidden="true">Read the case study →</span>
+    {/if}
     {#if repoUrl}
-      <a href={repoUrl} target="_blank" rel="noopener" class="link">
+      <a href={repoUrl} target="_blank" rel="noopener" class="link above-card-link">
         GitHub Repository ↗
       </a>
     {/if}
   </div>
   <div class="t-micro text-[var(--dimmer)] mt-2.5 font-[family-name:var(--font-mono)]">
-    hover the card to preview the project
+    {studyHref ? 'click to read the case study · hover to preview' : 'hover the card to preview the project'}
   </div>
 </div>
 
@@ -185,6 +198,15 @@
   }
   :global(.project-card) { transition: border-color 0.2s ease; }
   :global(.project-card:hover) { border-color: var(--accent); }
+  .has-study { cursor: pointer; }
+  .has-study:focus-within { border-color: var(--accent); }
+  .card-link { color: inherit; }
+  .card-link::after { content: ''; position: absolute; inset: 0; }
+  .card-link:focus-visible { outline: none; }
+  .has-study:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .has-study:hover .card-link { color: var(--accent); }
+  /* Sit above the stretched link so the repo stays its own click target. */
+  .above-card-link { position: relative; z-index: 1; }
   @media (hover: none) { .work-preview { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .work-preview, .work-preview-inner { transition: none; }

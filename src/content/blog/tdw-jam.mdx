@@ -1,0 +1,121 @@
+---
+title: "24 hours, two games and a deploy from the middle of the street"
+summary: "TDW JAM: a degree-themed game jam, a game that got scrapped, one that got hidden inside another, and a deploy that needed signal."
+date: 2026-10-29
+written: 2026-12-11
+tags: [game-jam, phaser, threejs, vercel]
+draft: false
+---
+import Facts from '../../components/study/Facts.astro';
+import Compare from '../../components/study/Compare.astro';
+import Timeline from '../../components/study/Timeline.astro';
+
+{/*
+  Source: tdw-jam.md (Gabi), wording kept.
+  Roles per Gabi: the teammate built Sinal (three.js), Gabi built TDW-Ware (Phaser). The teammate is left unnamed.
+  Live build: https://tdw-jam.vercel.app/
+*/}
+
+TDW JAM was a 24-hour web game jam at my school, in teams of two. The theme was **promoting the degree**.
+
+We submitted one game. By the end of the day it had a second one hidden inside.
+
+<Facts items={[
+  { label: 'Event', value: 'TDW JAM, at my school' },
+  { label: 'Format', value: '24 hours, teams of two' },
+  { label: 'Theme', value: 'Promoting the degree' },
+  { label: 'Result', value: '1st place' },
+  { label: 'Prize', value: 'Porto Tech Hub tickets' },
+]} />
+
+## The two games
+
+**Sinal** is a laser-reflection puzzle. You rotate mirrors to guide a beam, and as you move through the levels, the game explains what the degree is about. It's built with three.js, which we'd already used in class. My teammate built it.
+
+**TDW-Ware** is a microgame mashup in the style of WarioWare. Each quick game is themed around one of our course units, in both code and design. I built this one, using Phaser.
+
+Phaser is a big JavaScript library for 2D games, and it's code-first by design, even though it now has a visual tool. Next to Unity, Godot or GameMaker, that makes it the natural choice for a game that lives in a browser.
+
+<Compare
+  title="games / one submission, two games"
+  left="Sinal"
+  right="TDW-Ware"
+  rows={[
+    { topic: 'Built by', left: 'My teammate', right: 'Me' },
+    { topic: 'Tech', left: 'three.js, low-poly 3D', right: 'Phaser, 2D' },
+    { topic: 'Genre', left: 'Laser-reflection puzzle', right: 'Microgame mashup' },
+    { topic: 'Teaches', left: 'A stage of the degree on every win screen', right: 'One course unit per microgame' },
+    { topic: 'Status', left: 'The submitted game', right: 'Unlocked after you finish Sinal' },
+  ]}
+/>
+
+### How Sinal explains a degree
+
+The levels themselves are a basic puzzle. The teaching happens on the win screen. Each level ends with a short message about a stage of the degree, such as *Despertar* ("you start programming right in the first year") or *Desenvolvimento* ("learn to build web pages"). At the end of each school year, every few levels, you get a summary with the course units of that year.
+
+By the last level, the player has seen the whole curriculum without opening a single page of the course guide.
+
+### What the microgames look like
+
+Not every game maps one-to-one to a unit, but these do:
+
+- **Tipografia: "QUE LETRA?"** Pick the right typeface type: mono, sans serif or serif.
+- **Bases de Dados: "ORDENA!"** You see an SQL query (only for the look, you don't need to read it) and click boxes in order from smallest to largest.
+- **Laboratório de Projeto: "FAZ DEPLOY!"** Spam-click a `git push` button to fill the bar before time runs out.
+- **Desenvolvimento Frontend: "CENTRA A DIV!"** Drag the div to the marked centre.
+
+## How the 24 hours went
+
+<Timeline title="tdw jam / 24 hours" items={[
+  { time: '23:30', label: 'Theme out', text: 'Earlier than expected. A call, a brainstorm, nothing clicked.' },
+  { time: '00:00 – 01:30', label: 'Solo prototypes', text: 'TDW-Ware and a kitchen-panic game from me. The second one got scrapped.' },
+  { time: '08:30', label: 'Sinal complete', text: 'Start to finish. Then we slept.', accent: true },
+  { time: '15:30 – 16:30', label: 'Polish and submit', text: 'Hints, saved game state, sound settings.' },
+  { time: '19:00 – 20:00', label: 'Easter egg', text: 'TDW-Ware hidden inside Sinal.', accent: true },
+]} />
+
+**23:30.** The theme arrived earlier than we expected. We jumped on a call and started brainstorming. Nothing clicked, so from midnight to 01:30 we split up and each tried ideas, just to get a feel for them.
+
+I came back with two. One was TDW-Ware. The other was a single-player kitchen-panic game in the style of Overcooked, where the recipe was a code project.
+
+I playtested the second one and it was so hard and so complex that even I, the developer, struggled. There was no time to make it accessible enough for a teacher to pick up and grade in a few minutes. In a jam with this jury, there was no reward for a game that isn't easy on the first try. I scrapped it.
+
+We regrouped and showed our prototypes. My teammate found TDW-Ware too fast-paced and too "Gen Z" for this jury, so it was set aside, and Sinal became the game we built that night.
+
+**08:30.** To our surprise, Sinal was complete from start to finish. The gameplay is simple, the art style is low poly, and building it in a modular way saved a lot of time.
+
+So we did something I'd recommend: we slept. We agreed to come back at 15:30 and polish with clear heads instead of undersleeping our way through it.
+
+**16:30.** Polish done: hints, saving the game state if you leave through the home button, sound settings. We deployed and submitted the link. TDW JAM was closed. At least for now.
+
+### The second game
+
+I didn't want my game to die just because it hadn't made the cut, so I spent the rest of the day finishing it and deploying it on its own.
+
+A few people played it, and they loved it. They got hooked on competing for high scores and tried it on both phone and computer to find an edge over each other.
+
+I messaged my teammate, something like "my idea is finished and deployed". By the end of that conversation we'd realised we had time between 19:00 and midnight to add easter eggs for the jury to find. One of them became my whole game: after you finish Sinal, a rift opens in the main menu with a message, *Novo modo de jogo desbloqueado* ("new game mode unlocked"), and it opens TDW-Ware.
+
+That took us until 20:00.
+
+### The jumpscare
+
+Vercel only deploys commits made by the account owner, and mine was the only account. My teammate had made the most recent commits, so a normal deploy wouldn't go through.
+
+That was fine, until I realised I had left home that morning to celebrate my brother's birthday, and where I was had no wifi and no mobile data.
+
+I ended up standing in the middle of the street looking for signal, just to force an empty commit and push it.
+
+It deployed. You can play it at [tdw-jam.vercel.app](https://tdw-jam.vercel.app/).
+
+## The result
+
+The result came by email, and only one of us received it, so I heard second-hand. We had been back in class for a while by then, and since we already knew part of the competition, it was more of an email check than a surprise. We came first.
+
+The prize was tickets to [Porto Tech Hub](/blog/pth-2026). I used mine, and my classmates there were the other podium teams.
+
+## What I'd change
+
+I'd split the work less cleanly.
+
+We each took one game and never touched the other's. That was fast, but we each skipped a chance to learn from the other's code. I got to try a new framework and my teammate worked with a tool we both knew, and we'd both have gained from swapping.

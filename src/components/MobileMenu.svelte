@@ -82,6 +82,7 @@
 
       <div class="mt-auto pt-10">
         <a
+          data-cv
           href={cvHref}
           download={cvFilename}
           class="tag block text-center !py-3.5 no-underline active:scale-[0.98] transition-transform"

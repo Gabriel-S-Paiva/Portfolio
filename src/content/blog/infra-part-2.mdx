@@ -1,0 +1,95 @@
+---
+title: "I didn't open the port (and the site went public anyway)"
+summary: "How a payment form and a router port changed my hosting plan, and what the homepage status panel really shows."
+date: 2026-11-11
+written: 2026-12-11
+tags: [homelab, github-pages, ci-cd, systemd]
+draft: false
+---
+import Compare from '../../components/study/Compare.astro';
+import Pipeline from '../../components/study/Pipeline.astro';
+import Ledger from '../../components/study/Ledger.astro';
+
+{/*
+  Source: infra-part-2.md (Gabi), wording kept.
+  Checked against this repo: .github/workflows/pages.yml (build on push to main, publish dist/ to the separate Pages repo),
+  deploy.yml (LAN staging on the self-hosted runner), src/lib/status.ts (stale after 1800 s on Pages),
+  ops/status (status.py every 60 s, status-push.sh every 10 min to the data-only portfolio-status repo).
+  Fact fix vs the source: the feed goes to a separate data-only repository, not a separate branch.
+  Not verifiable from code: "a deploy takes about a minute", the payment-card and router reasons (Gabi's account).
+*/}
+
+In [part 1](/blog/homelab) the plan was simple: claim a free student domain, put a Cloudflare Tunnel in front of my server, done.
+
+That plan didn't survive the checkout page.
+
+## Two walls
+
+The free domain asked for a payment card. I don't have one.
+
+The obvious workaround was to open a port on the router and serve the site straight from home. But that router isn't only mine. My family is behind it, and "my portfolio looks nicer self-hosted" is not a good enough reason to put their network on the internet.
+
+So a self-hosted public site was off the table. The tunnel was out too, because it needed the domain I didn't have.
+
+<Compare
+  title="hosting / plan vs reality"
+  left="The plan"
+  right="What happened"
+  rows={[
+    { topic: 'Domain', left: 'Free student domain', right: 'Needed a payment card I don\'t have' },
+    { topic: 'Way in', left: 'Cloudflare Tunnel', right: 'Needed the domain' },
+    { topic: 'Fallback', left: 'Open a port on the router', right: 'Not on my family\'s network' },
+    { topic: 'Hosting', left: 'My home server', right: 'GitHub Pages, with the server as staging' },
+  ]}
+/>
+
+## The boring answer
+
+GitHub Pages.
+
+I now have two repositories. `Portfolio` is where the source lives, with a protected `main` branch. The build gets published to a second repository, the one GitHub serves as my site. A deploy takes about a minute.
+
+<Pipeline title="deploy / merge to public" steps={[
+  { label: 'Branch + PR', note: 'into protected main', dashed: true },
+  { label: 'Merge to main' },
+  { label: 'Build on GitHub', note: 'Astro, static output' },
+  { label: 'Pages repository', note: 'serves the public site', accent: true },
+]} caption="The same merge also redeploys the staging copy on my home server." />
+
+The server didn't retire. Every merge into `main` updates the public site and also a staging copy at home.
+
+## But I liked the status panel
+
+My homepage had a small panel showing which containers were up on my server. A static site on someone else's hosting can't ask my server anything, and I had just decided nothing from outside gets in.
+
+So I turned it around. The server doesn't answer. It reports.
+
+Every 10 minutes a timer on the server writes a `status.json` with a timestamp and pushes it to a separate, data-only repository on GitHub. The homepage reads that file. My server only makes outgoing connections.
+
+<Pipeline title="status / outbound only" steps={[
+  { label: 'Server timer', note: 'writes status.json', dashed: true },
+  { label: 'git push', note: 'every 10 minutes' },
+  { label: 'Data-only repository', note: 'public, holds one file' },
+  { label: 'Homepage panel', note: 'reads the file', accent: true },
+]} />
+
+This means the panel is **a snapshot, not a live connection**. If the reports stop, then after about 30 minutes the panel stops claiming anything and says the status is unavailable, with the time it was last seen.
+
+I'd rather show "I don't know" than a green dot that's lying.
+
+## What broke on the way
+
+<Ledger title="fixes / on the way to the first push" items={[
+  { state: 'done', text: 'The container names in my script were wrong.' },
+  { state: 'done', text: 'I planned on cron. It wasn\'t installed. It became a systemd user timer, with lingering enabled so it runs when I\'m not logged in.' },
+  { state: 'done', text: 'The status folder had ended up owned by root.' },
+  { state: 'done', text: 'In development the panel never went stale. The logic was right: my dev setup was quietly refreshing the test timestamp.' },
+]} />
+
+Then I checked the three states on the real site: live, stale and offline.
+
+## What I took from it
+
+I started with "how do I expose my server?" The better question was "what does a visitor actually need from it?"
+
+The answer was one small file. A constraint I was annoyed about became the architecture.
