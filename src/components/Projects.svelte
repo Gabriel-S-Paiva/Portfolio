@@ -13,6 +13,7 @@
   commit: string;
   shot?: string;
   body?: string;
+  studyHref?: string;
 }
 
   let { projects = [] }: { projects: Project[] } = $props();
@@ -32,6 +33,7 @@
         awardBadge={p.awardBadge ?? undefined}
         stack={p.stack}
         repoUrl={p.repoUrl}
+        studyHref={p.studyHref}
         commit={p.commit}
         shot={p.shot ?? `[ screenshot placeholder — ${p.title} ]`}
         descriptionHtml={p.body ?? ''}

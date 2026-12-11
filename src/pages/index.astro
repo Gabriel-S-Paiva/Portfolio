@@ -19,11 +19,16 @@ function fallbackCommit(prefix: string, title: string) {
   return `git commit -m "${prefix}: ${title.toLowerCase()}"`;
 }
 
+// project id -> case study URL, for studies that are live in this build (same filter as /showcase/[slug]).
+const studies = await getCollection('caseStudies', (e) => import.meta.env.DEV || !e.data.draft);
+const studyHrefs = new Map(studies.map((s) => [s.data.project, `/showcase/${s.id}`]));
+
 const rawProjects = await getCollection('projects');
 const projects = rawProjects
   .map((entry) => ({
     ...entry.data,
     id: entry.id,
+    studyHref: studyHrefs.get(entry.id),
     body: entry.rendered?.html ?? '',
     commit: entry.data.commit ?? fallbackCommit('feat', entry.data.title),
     shot: entry.data.shot,
