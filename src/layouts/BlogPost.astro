@@ -77,8 +77,10 @@ const titleSize = title.length > 75 ? 'long' : title.length > 50 ? 'medium' : 's
 </Layout>
 
 <style>
-  /* Short titles keep the site's h1 size; longer ones step down and use the full column width. */
+  /* Post titles are sentences, so they run smaller than the site's h1, stepping down as they get longer,
+     and use the full column width. */
   .post-title { text-wrap: balance; }
+  .post-title.short { font-size: clamp(1.5rem, 0.6rem + 3.6vw, 3rem); line-height: 1; }
   .post-title.medium { font-size: clamp(1.375rem, 0.6rem + 3vw, 2.5rem); line-height: 1.02; }
   .post-title.long { font-size: clamp(1.25rem, 0.6rem + 2.2vw, 2rem); line-height: 1.05; }
   /* Long-form reading: slightly larger body than case studies, windows may break out wider on desktop. */
