@@ -1,0 +1,131 @@
+---
+title: "AI blind test"
+summary: "Two scikit-learn pipelines graded live on data nobody had seen. I rebuilt a likely copy of that hidden test set from a public dataset, used it to choose a teammate's model over mine, and our group finished first of thirteen."
+project: "project-ai-project"
+order: -3
+draft: true
+---
+import ShotWindow from '../../components/study/ShotWindow.astro';
+import CodeWindow from '../../components/study/CodeWindow.astro';
+import TerminalWindow from '../../components/study/TerminalWindow.astro';
+import Tldr from '../../components/study/Tldr.astro';
+import Facts from '../../components/study/Facts.astro';
+import Flow from '../../components/study/Flow.astro';
+import Compare from '../../components/study/Compare.astro';
+import Ledger from '../../components/study/Ledger.astro';
+import leaderboard from '../../assets/case-studies/ai-project/leaderboard.jpg';
+// Code excerpts live in files and are imported raw: MDX strips indentation from multi-line attributes.
+import kaggleSplit from '../../assets/case-studies/ai-project/code/kaggle-split.py?raw';
+import avaliadorLoop from '../../assets/case-studies/ai-project/code/avaliador-loop.py?raw';
+
+{/*
+  DRAFT. Sources: amorima/ai-project at 238166e, the brief (AI-Project-2526.pdf), Gabi's answers (Dec 2026),
+  and his photo of the official leaderboard (19/06/2026, cropped to the table: the teacher's browser chrome and taskbar are removed).
+  Commits: Gabi 8 of 29. Team of four. Teammates stay unnamed.
+  Mine (per Gabi and git): gabriel/classification.ipynb; finding the Kaggle source and the EmployeeNumber split
+  (master_nb cell 124); adapting the TEACHER's grader and Flask leaderboard (avaliador/, commit 42b2b3e) to the team's pickles
+  and the 221 extra rows; assembling master_nb (a95979d) and the final notebook run (2761db6).
+  Not mine: the regression model, and the SVM that shipped for classification. The switch to the SVM was a team decision.
+  The stacking ensemble compared here is the master notebook's (GB + XGB + SVM, LR meta), not the stacking pickle in gabriel/.
+  Numbers: 80/20 macro-F1 from master_nb cell 68; unseen-row scores from cells 126-129; official ones from the photo.
+  Final pipelines are refit on all 1,249 rows (master_nb cells 70 and 72, and the regression "treino final" section).
+*/}
+
+<Tldr
+  lead="A course project graded by a live blind test. We placed first of thirteen groups, with the best score on both models."
+  points={[
+    { label: 'Mine', tone: 'brass', text: 'A classification notebook (five model families, resampling, threshold tuning, voting and stacking), finding the public source of the dataset, the held-out split built from it, and running the teacher\'s grader against it.' },
+    { label: "Teammates'", tone: 'dim', text: 'The regression model, and the SVM we shipped for classification.' },
+    { label: 'Honest', tone: 'green', text: 'The held-out set was a bet that paid off. The decision it drove was to ship a model that was not mine.' },
+  ]}
+/>
+
+## What it is
+
+The final project for the Artificial Intelligence course. Each group trained two models on the same HR dataset: a regression for monthly income and a classification for whether an employee leaves (`Attrition`). Both had to be delivered as a pickled scikit-learn `Pipeline` that takes raw rows and returns predictions, with no preprocessing outside it.
+
+Grading was a blind test on presentation day. The teacher's script fed every group's pipelines data nobody had seen and ranked them live on a leaderboard: R² for regression, macro F1 for classification, averaged into one score.
+
+<Facts items={[
+  { label: 'Role', value: 'Team of 4' },
+  { label: 'Built', value: 'Jun 2026, 8 of 29 commits' },
+  { label: 'Stack', value: 'Python, scikit-learn, XGBoost, LightGBM, pandas, Flask' },
+  { label: 'Course', value: 'Artificial Intelligence, ESMAD, 2nd year' },
+]} />
+
+## My classification notebook
+
+The dataset is small (1,249 rows) and imbalanced: most employees stay. Accuracy rewards predicting "No" for everyone, so every model was compared on macro F1, the same metric the blind test would use.
+
+<Flow title="classification / search" steps={[
+  { label: 'Clean up', text: 'Dropped four columns that carry no signal: three with a single value and an employee ID. Label-encoded the binary categoricals and one-hot encoded the rest.' },
+  { label: 'Baselines', text: 'Random forest, XGBoost, LightGBM, SVM and logistic regression on an 80/20 split, each with and without SMOTE oversampling.' },
+  { label: 'Tuning', text: 'Randomized and grid search with 5-fold cross-validation. The tuned SVM and LightGBM tied at 0.7269 macro F1, while an untuned LightGBM scored 0.7404 on the same split.' },
+  { label: 'Imbalance', text: 'Besides SMOTE, tuned the decision threshold: lowering the probability needed to predict "Yes" below 0.5.' },
+  { label: 'Ensembles', text: 'Soft voting with weight sweeps, and stacking SVM, LightGBM and XGBoost under a logistic regression: 0.7327, the best of the ensembles.' },
+  { label: 'Data again', text: 'Swept three scalers, two scaling scopes and a correlation filter over the best models, then rebuilt the winner as one raw-in Pipeline.' },
+]} caption="The gains between steps were small, and an untuned model beat the tuned ones. By the end, most of the top configurations scored the same." />
+
+## Rebuilding the blind test
+
+Every score above comes from one 80/20 split of the same 1,249 rows. With gaps that small, they could not say much about how a model would rank on data from somewhere else, which is exactly what the blind test would measure.
+
+I found what looked like the dataset's public source: the IBM HR attrition dataset on Kaggle, with the same columns and 1,470 rows. Every row of the class dataset was in it, matched by `EmployeeNumber`. That left 221 rows we had never seen.
+
+<CodeWindow file="master_nb.ipynb" lang="python" href="https://github.com/amorima/ai-project/blob/238166e77ecfec7540b82b52e28deab181ae82e7/master_nb.ipynb" caption="Matching the two datasets on EmployeeNumber and keeping only the rows the class dataset doesn't have." code={kaggleSplit} />
+
+<TerminalWindow title="master_nb.ipynb / output" lines={[
+  'Professor dataset: 1249 rows',
+  'Kaggle dataset:    1470 rows',
+  'Rows only in Kaggle: 221',
+  "Rows only in Professor's: 0",
+  'Saved to ./data/kaggle_extra_rows.csv',
+]} caption="The class dataset is a strict subset. Nothing in it is missing from the public one." />
+
+We knew those rows were not guaranteed to be the blind test. They were the most likely candidate, which made them a better check than more splits of the same data. They were only used for evaluation: every model was still trained on the class dataset alone, and the final pipelines were refit on all 1,249 rows.
+
+## Running the grader locally
+
+The teacher had shared the grading script and its Flask leaderboard. I adapted them to load our candidate pipelines and score them on the 221 rows. Each candidate took a slot on the leaderboard, so we could compare them the same way they would be compared on the day.
+
+<CodeWindow file="avaliador/avaliador.py" lang="python" href="https://github.com/amorima/ai-project/blob/238166e77ecfec7540b82b52e28deab181ae82e7/avaliador/avaliador.py#L104-L125" caption="The teacher's scoring loop: load each pickle, predict on raw rows, average R² and macro F1. Mine was the data and the candidate list it runs on." code={avaliadorLoop} />
+
+Running the pickles this way also tested what the brief cared about most: that each file works outside the notebook that made it, on raw rows, with nothing else loaded.
+
+## Choosing against my own model
+
+<Compare
+  title="classification / two candidates"
+  left="Stacking ensemble"
+  right="Linear SVM"
+  rows={[
+    { topic: 'Our 80/20 split', left: '0.7446 macro F1, the best in the master notebook', right: '0.7327' },
+    { topic: '221 unseen rows', left: '0.6786', right: '0.7451' },
+    { topic: 'Size', left: 'Three tuned models and a meta-model', right: 'One linear model, `C=0.1`' },
+  ]}
+  caption="Same preprocessing in both. The ranking flips on data the models never saw."
+/>
+
+On our own split, the stacking ensemble won. On the unseen rows it lost by almost seven points, and the simple SVM a teammate had built held up. The more complex model had most likely fitted the quirks of 1,249 rows.
+
+We shipped the SVM, as a team decision made on that evidence. If the blind test turned out to be the full public dataset instead, the stacking ensemble would probably have done better, and we accepted that risk knowingly.
+
+## Result
+
+<ShotWindow src={leaderboard} alt="The official leaderboard on the classroom screen: Grupo 2 first with regression 0.9678, classification 0.7451 and a combined score of 0.8564, ahead of Grupo 16 at 0.8406" title="IA Leaderboard 2026 / 19 June" caption="The official leaderboard on presentation day. We were Grupo 2." />
+
+Group 2 placed first of thirteen, with the best classification score in the room and a combined 0.8564 against 0.8406 for second place. The official scores matched our local run on the 221 rows to four decimal places, which suggests the blind test used those same rows.
+
+## Where it stands
+
+<Ledger title="status / ai-project" items={[
+  { state: 'done', text: 'Both pipelines delivered as raw-in pickles. First place on the blind test.' },
+  { state: 'gap', text: 'My notebook\'s final "validation" (0.8535 F1 on a 20% holdout) was measured after refitting on every row, holdout included. The number is meaningless, and the unseen rows were the real check.' },
+  { state: 'gap', text: 'The decision threshold was tuned on weighted F1, while the grade used macro F1. The two reward different things on imbalanced data.' },
+  { state: 'gap', text: 'A label-type mismatch made the scaler sweep skip every thresholded model, so it compared fewer candidates than it looks like.' },
+  { state: 'gap', text: 'One 80/20 split decided most comparisons. Repeated cross-validation would have shown how much of the gaps was noise.' },
+]} />
+
+## Links
+
+- [Repository](https://github.com/amorima/ai-project) (the group's, on a teammate's account)
