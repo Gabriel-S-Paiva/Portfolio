@@ -78,7 +78,8 @@
     "url": "https://github.com/amorima/ai-project",
     "language": "Jupyter Notebook",
     "kind": "course",
-    "year": "2026"
+    "year": "2026",
+    "study": "ai-project"
   },
   {
     "id": "pw1-eco-tracker",
