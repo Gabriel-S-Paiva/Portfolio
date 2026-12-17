@@ -72,6 +72,15 @@
     "year": "2026"
   },
   {
+    "id": "ai-project",
+    "name": "ai-project",
+    "description": "Blind-test ML project for Artificial Intelligence: attrition classification and salary regression as raw-in scikit-learn pipelines, validated on held-out public rows. Team of four, first place. Hosted on a teammate's account.",
+    "url": "https://github.com/amorima/ai-project",
+    "language": "Jupyter Notebook",
+    "kind": "course",
+    "year": "2026"
+  },
+  {
     "id": "pw1-eco-tracker",
     "name": "pw1-eco-tracker",
     "description": "b.green: family eco-footprint tracker with gamified tasks, leaderboards, an admin dashboard and an AI chatbot. Vue 3, Pinia and Tailwind against a custom API. Team of three, 199 commits. Archived fork.",
